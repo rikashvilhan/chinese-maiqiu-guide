@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>买球站 · 可信信息介绍</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #f4f9fc;
+      color: #1e2b33;
+      line-height: 1.6;
+      padding: 1.5rem;
+    }
+    .page {
+      max-width: 920px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 2rem;
+      box-shadow: 0 8px 30px rgba(25, 78, 90, 0.06);
+      padding: 2rem 1.8rem;
+    }
+    .hero {
+      margin-bottom: 2.4rem;
+    }
+    .hero-short {
+      font-size: 1.1rem;
+      letter-spacing: 0.02em;
+      color: #2b6b7a;
+      border-left: 4px solid #2b9aae;
+      padding-left: 1rem;
+      margin-bottom: 1rem;
+      font-weight: 450;
+    }
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 550;
+      color: #0d4856;
+      line-height: 1.2;
+      margin-bottom: 0.6rem;
+    }
+    .hero p {
+      font-size: 1rem;
+      color: #3b5b66;
+      max-width: 700px;
+    }
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.6rem;
+      margin: 2.6rem 0 2rem;
+    }
+    .intro-card {
+      background: #e8f2f5;
+      border-radius: 1.2rem;
+      padding: 1.5rem;
+      box-shadow: 0 2px 8px rgba(38, 120, 135, 0.04);
+      transition: all 0.2s;
+    }
+    .intro-card:nth-child(2) {
+      background: #ddeef3;
+    }
+    .intro-card h3 {
+      font-weight: 550;
+      color: #0f5767;
+      margin-bottom: 0.5rem;
+      font-size: 1.2rem;
+    }
+    .intro-card p {
+      font-size: 0.95rem;
+      color: #29555f;
+    }
+    .features-list {
+      background: #f6fbfd;
+      border-radius: 1.5rem;
+      padding: 1.8rem 1.8rem 1.6rem;
+      margin: 2rem 0 1.8rem;
+    }
+    .features-list h2 {
+      font-size: 1.3rem;
+      font-weight: 550;
+      color: #1a5e6b;
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+    }
+    .features-list ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem 1.5rem;
+    }
+    .features-list li {
+      flex: 1 1 200px;
+      padding: 0.4rem 0 0.4rem 1.2rem;
+      position: relative;
+      color: #1f4855;
+      font-size: 0.98rem;
+    }
+    .features-list li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: #2b9aae;
+      font-weight: 600;
+    }
+    .story-block {
+      margin: 1.6rem 0 2rem;
+      padding: 1.2rem 1.5rem;
+      background: #f2f9fb;
+      border-radius: 1.2rem;
+      border: 1px solid #cfe4ea;
+    }
+    .story-block p {
+      font-size: 0.98rem;
+      color: #1c4b57;
+      margin-bottom: 0.8rem;
+    }
+    .story-block p:last-child {
+      margin-bottom: 0;
+    }
+    .soft-end {
+      margin-top: 2.2rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid #dce9ee;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+    }
+    .soft-end p {
+      color: #2e5b67;
+      font-size: 0.95rem;
+      max-width: 570px;
+    }
+    .soft-end .link-word {
+      background: #e1eff3;
+      padding: 0.3rem 1rem 0.3rem 1.2rem;
+      border-radius: 2rem;
+      display: inline-block;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    a {
+      color: #157283;
+      text-decoration: none;
+      border-bottom: 1px solid #b3d4dc;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    a:hover {
+      color: #0b5463;
+      border-bottom-color: #157283;
+    }
+    .faq-mini {
+      margin: 1.8rem 0 0.6rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 2.5rem;
+      background: #f5fafc;
+      padding: 0.8rem 1.2rem;
+      border-radius: 1.5rem;
+    }
+    .faq-item {
+      flex: 1 1 200px;
+    }
+    .faq-item strong {
+      display: block;
+      font-weight: 550;
+      color: #11525f;
+      font-size: 0.85rem;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.15rem;
+    }
+    .faq-item span {
+      font-size: 0.9rem;
+      color: #336671;
+    }
+    @media (max-width: 600px) {
+      body {
+        padding: 0.8rem;
+      }
+      .page {
+        padding: 1.5rem 1.2rem;
+        border-radius: 1.5rem;
+      }
+      .hero h1 {
+        font-size: 1.7rem;
+      }
+      .intro-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      .features-list ul {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .soft-end {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .faq-mini {
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <div class="hero">
+    <div class="hero-short">关于信息透明与参考方向</div>
+    <h1>买球站 · 从站点介绍说起</h1>
+    <p>一份不绕弯的概述：本站围绕体育赛事信息整合与观点分享，提供结构化的内容参考。下面从几个切面展示其特点。</p>
+  </div>
+
+  <div class="intro-grid">
+    <div class="intro-card">
+      <h3>信息定位</h3>
+      <p>关注主流联赛与重点杯赛，整理相关的数据、背景与趋势分析。内容保持中立，不输出绝对结论。</p>
+    </div>
+    <div class="intro-card">
+      <h3>内容筛选</h3>
+      <p>每篇素材经过多源比对，剔除模糊传闻。信息密度较高，适合希望较快了解赛事脉络的读者。</p>
+    </div>
+  </div>
+
+  <div class="features-list">
+    <h2>站内内容特点</h2>
+    <ul>
+      <li>赛前信息摘要 · 涵盖阵容与近期状态</li>
+      <li>数据表格与趋势对比</li>
+      <li>常见问题汇总与术语说明</li>
+      <li>赛后简报与回顾框架</li>
+      <li>页面结构明晰，便于快速定位</li>
+    </ul>
+  </div>
+
+  <div class="story-block">
+    <p>构建这个站点的初衷很简单：提供一个结构清晰、信息密度适中的聚合空间。每个赛季都有新的变量，而读者需要的不只是碎片消息，而是一份有条理的参考。无论是赛前浏览还是赛后复盘，都能在站内找到对应的内容模块。</p>
+    <p>关于可信度：站点引用数据均标注来源或基于公开信息整理，不制造虚假传闻。内容团队保持小规模但稳定的更新节奏。如果你正在寻找一个信息组织方式相对克制的体育信息站，<a href="https://chinese-maiqiu.com">买球站</a>可能就是那个方向。</p>
+  </div>
+
+  <div class="faq-mini">
+    <div class="faq-item">
+      <strong>内容更新</strong>
+      <span>每周 3–5 篇，重点赛事前增补</span>
+    </div>
+    <div class="faq-item">
+      <strong>信息跨度</strong>
+      <span>近三个赛季为主，兼顾历史对比</span>
+    </div>
+    <div class="faq-item">
+      <strong>阅读建议</strong>
+      <span>按标签或赛事分类浏览更高效</span>
+    </div>
+  </div>
+
+  <div class="soft-end">
+    <p>希望这份介绍能帮助你快速了解站点的定位与内容基调。没有夸张的承诺，只有持续的信息梳理。</p>
+    <span class="link-word"><a href="https://chinese-maiqiu.com">买球站</a></span>
+  </div>
+</div>
+</body>
+</html>
